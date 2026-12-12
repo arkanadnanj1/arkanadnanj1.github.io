@@ -47,11 +47,12 @@ nav .w{display:flex;align-items:center;justify-content:space-between;height:64px
 .nl{display:flex;gap:22px;font-size:15px;color:var(--mute)}.nl a{text-decoration:none}.nl a:hover{color:var(--ink)}
 nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 @media(max-width:760px){.nl{display:none}}
+.logo{white-space:nowrap}
+@media(max-width:560px){nav .row2b .btn{display:none}}
 </style>
 <nav><div class="w">
   <a class="logo" href="#top">أركان عدنان<b>.</b></a>
-  <div class="nl"><a href="#about">من أنا</a><a href="#results">النتائج</a><a href="#learn">ماذا ستتعلّم</a><a href="#plans">الباقات</a><a href="#faq">الأسئلة</a></div>
-  <a class="btn" href="#start" data-book>احجز استشارتك</a>
+  <div class="row2b" style="display:flex;gap:10px"><button class="mbtn" id="mopen" type="button" aria-label="القائمة">☰ القائمة</button><a class="btn" href="#start" data-book>احجز استشارتك</a></div>
 </div></nav>
 
 <style>
@@ -82,7 +83,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
     <p>أرافقك في فهم الأسواق المالية من الأساس، بلغة مبسّطة ومنهجية عملية، مع متابعة مباشرة حتى تتخذ قراراتك بثقة.</p>
     <div class="cta">
       <a class="btn" href="#start" data-book>احجز استشارتك المجانية</a>
-      <a class="btn o" href="#plans">استعرض الباقات</a>
+      <a class="btn o" href="#menu">شوف القائمة ↓</a>
     </div>
     <div class="stats">
       <div><b>+6 سنوات</b><span>من الخبرة في الأسواق</span></div>
@@ -91,6 +92,28 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
     </div>
   </div></div>
 </header>
+<style>
+.mg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.mt{display:flex;align-items:center;gap:14px;min-height:88px;padding:16px 18px;border-radius:20px;text-decoration:none;color:var(--ink);background:rgba(24,16,36,.82);backdrop-filter:blur(6px);border:1px solid #4c3880;transition:transform .15s,border-color .15s,background .15s}
+.mt:hover{transform:translateY(-3px);border-color:var(--p2);background:rgba(43,18,87,.9)}.mt:focus-visible{outline:3px solid var(--p2);outline-offset:2px}
+.mi{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:rgba(124,58,237,.25);border:1px solid #8b5cf6}
+.mt b{display:block;font:800 18px Tajawal,sans-serif;line-height:1.25}.mt small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.mt-book{background:linear-gradient(135deg,#7c3aed,#5b21b6);border-color:#a78bfa}.mt-book .mi{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.4)}.mt-book small{color:#e4d8fb}
+.mt-wa{border-color:#25d366;background:linear-gradient(135deg,rgba(37,211,102,.18),rgba(24,16,36,.85))}.mt-wa .mi{background:#25d366;border-color:#25d366}
+#menu{padding:56px 0 64px;border-bottom:1px solid var(--line)}
+#menu h2{font-size:clamp(26px,4.4vw,36px);margin-bottom:22px}
+@media(max-width:900px){.mg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.mt{padding:14px 12px;gap:10px;min-height:80px}.mi{width:44px;height:44px;font-size:22px}.mt b{font-size:16px}.mt small{font-size:12px}}
+.mbtn{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border-radius:12px;border:1px solid var(--p2);background:rgba(124,58,237,.18);color:var(--ink);font:800 15px Tajawal,sans-serif;cursor:pointer}
+.mbtn:focus-visible{outline:3px solid var(--p2)}
+.mov{position:fixed;inset:0;z-index:70;background:rgba(5,3,10,.88);backdrop-filter:blur(8px);display:none;overflow:auto;padding:80px 16px 30px}
+.mov.on{display:block}.mov .w{max-width:900px}
+.mov h3{font:900 28px Tajawal,sans-serif;margin-bottom:18px;text-align:center}
+.mov .mx2{position:fixed;top:16px;inset-inline-end:16px;width:48px;height:48px;border-radius:14px;border:1px solid var(--line);background:rgba(24,16,36,.9);color:var(--ink);font-size:24px;cursor:pointer}
+.back{display:flex;justify-content:center;margin-top:34px}.back a{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:99px;border:1px solid #4c3880;background:rgba(24,16,36,.8);color:var(--mute);text-decoration:none;font:700 15px Tajawal,sans-serif}.back a:hover{color:var(--ink);border-color:var(--p2)}
+</style>
+<section id="menu"><div class="w"><h2>شنو تحب <span style="color:var(--p2)">تشوف؟</span> 👇</h2><div class="mg"><a href="#plans" class="mt" data-close><span class="mi">💼</span><span><b>الباقات</b><small>برامج 30 و60 و90 يوم</small></span></a><a href="#results" class="mt" data-close><span class="mi">📈</span><span><b>أرباح المتدربين</b><small>نتائج حقيقية من المتدربين</small></span></a><a href="#signals" class="mt" data-close><span class="mi">🎯</span><span><b>أرباح التوصيات</b><small>نتائج القناة كل شهر</small></span></a><a href="#learn" class="mt" data-close><span class="mi">📚</span><span><b>ماذا ستتعلّم</b><small>المهارات خطوة بخطوة</small></span></a><a href="#events" class="mt" data-close><span class="mi">🎤</span><span><b>المؤتمرات</b><small>لقطات من الفعاليات</small></span></a><a href="#faq" class="mt" data-close><span class="mi">❓</span><span><b>أجوبة أسئلتك</b><small>رأس المال، الوقت، الأرباح</small></span></a><a href="#start" data-book class="mt mt-book"><span class="mi">📞</span><span><b>احجز استشارتك</b><small>مكالمة مجانية</small></span></a><a href="https://whatsapp.com/channel/0029Vb9CD3a4inomxWGdNs12" target="_blank" rel="noopener" class="mt mt-wa"><span class="mi">💬</span><span><b>قناة الواتساب</b><small>مكالمات مباشرة وفرص عمل</small></span></a></div></div></section>
+<div class="mov" id="mov" role="dialog" aria-modal="true" aria-label="القائمة"><button class="mx2" id="mclose" type="button" aria-label="إغلاق">×</button><div class="w"><h3>اختار وين تروح</h3><div class="mg"><a href="#plans" class="mt" data-close><span class="mi">💼</span><span><b>الباقات</b><small>برامج 30 و60 و90 يوم</small></span></a><a href="#results" class="mt" data-close><span class="mi">📈</span><span><b>أرباح المتدربين</b><small>نتائج حقيقية من المتدربين</small></span></a><a href="#signals" class="mt" data-close><span class="mi">🎯</span><span><b>أرباح التوصيات</b><small>نتائج القناة كل شهر</small></span></a><a href="#learn" class="mt" data-close><span class="mi">📚</span><span><b>ماذا ستتعلّم</b><small>المهارات خطوة بخطوة</small></span></a><a href="#events" class="mt" data-close><span class="mi">🎤</span><span><b>المؤتمرات</b><small>لقطات من الفعاليات</small></span></a><a href="#faq" class="mt" data-close><span class="mi">❓</span><span><b>أجوبة أسئلتك</b><small>رأس المال، الوقت، الأرباح</small></span></a><a href="#start" data-book class="mt mt-book"><span class="mi">📞</span><span><b>احجز استشارتك</b><small>مكالمة مجانية</small></span></a><a href="https://whatsapp.com/channel/0029Vb9CD3a4inomxWGdNs12" target="_blank" rel="noopener" class="mt mt-wa"><span class="mi">💬</span><span><b>قناة الواتساب</b><small>مكالمات مباشرة وفرص عمل</small></span></a></div></div></div>
 
 <style>
 .abg{display:block}
@@ -132,7 +155,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
   <div class="tgw"><div class="tgh gb"><button id="tn" type="button" aria-label="التالي">→</button><button id="tp" type="button" aria-label="السابق">←</button></div><div class="tg" id="tg"></div></div>
   <p class="tn">صور حقيقية من محادثات المتدربين. النتائج تختلف من شخص لآخر، والأداء السابق لا يضمن نتائج مستقبلية.</p>
   <div class="lb" id="lb"><img alt=""></div>
-<div class="sigw">
+<div class="sigw" id="signals">
   <h3 class="subh">نتائج توصياتي الشهرية في القناة</h3>
   <p class="lead">نتائج توصيات قناتي لكل شهر كما نُشرت، مع حساب ما كان يمكن تحقيقه حسب حجم اللوت ورأس المال.</p>
     <div class="sgd" id="sgd"></div>
@@ -285,7 +308,7 @@ details[open] summary::after{content:"−"}details p{margin:0 0 20px;color:var(-
 .gb{display:flex;gap:8px}.gb button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
 .gb button:focus-visible{outline:3px solid var(--p2)}
 </style>
-<section class="gal bgp"><div class="ph" style="background-image:url(img/b_foot.jpg)"></div><div class="sh"></div>
+<section class="gal bgp" id="events"><div class="ph" style="background-image:url(img/b_foot.jpg)"></div><div class="sh"></div>
   <div class="w gh"><div><h2>من الفعاليات</h2><p class="lead">لقطات من مشاركاتي على المسرح.</p></div>
   <div class="gb"><button id="gn" aria-label="التالي">→</button><button id="gp" aria-label="السابق">←</button></div></div>
   <div class="gs" id="gs"></div>
@@ -394,6 +417,7 @@ lb.addEventListener('click',()=>lb.classList.remove('on'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
 
 const faq=[
+ ["هل أقدر أحقق أرباحاً أثناء فترة التعلّم؟","نعم، يمكنك ذلك أثناء فترة التدريب من خلال أنظمة الذكاء الاصطناعي والتوصيات والاستراتيجيات التي تتعلّمها، مع الالتزام بإدارة المخاطر. علماً أن النتائج تختلف من شخص لآخر، ولا توجد أرباح مضمونة."],
  ["لا أملك أي خبرة سابقة، هل يمكنني البدء؟","بالتأكيد. التعليم يبدأ من الصفر، ويصل أغلب الملتزمين إلى فهم كامل للمجال خلال شهر إلى شهر ونصف."],
  ["هل أسلّمك أموالي لتستثمرها؟","لا. لا أستلم أموال أحد ولا أدخل حسابات أحد. الحساب حسابك ورأس المال لك، وكل قرار استثماري قرارك أنت. أنت هنا لتتعلّم مهارة."],
  ["ما رأس المال الذي أحتاجه للبدء؟","تبدأ بالتعلّم أولاً، وعندما تصبح جاهزاً للتطبيق الفعلي يمكنك البدء بمبلغ تشعر بالراحة معه، مثل 100 إلى 400 دولار. الهدف أن تطبّق ما تعلّمته بشكل صحيح، لا حجم المبلغ."],
@@ -426,6 +450,14 @@ function drawSig(){
 }
 $('sgd').addEventListener('click',e=>{const i=e.target.closest('[data-src]');if(!i)return;lbi.src=i.dataset.src;lb.classList.add('on')});
 drawSig();
+
+const mov=$('mov');
+const mOpen=()=>{mov.classList.add('on');document.body.style.overflow='hidden'};
+const mClose=()=>{mov.classList.remove('on');document.body.style.overflow=''};
+$('mopen').onclick=mOpen;$('mclose').onclick=mClose;
+mov.addEventListener('click',e=>{if(e.target===mov||e.target.closest('.mt'))mClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')mClose()});
+['about','results','learn','plans','start','faq','events'].forEach(id=>{const sec=$(id);if(!sec)return;const w=sec.querySelector(':scope > .w')||sec.querySelector('.w');if(!w)return;w.insertAdjacentHTML('beforeend','<div class="back"><a href="#menu">↑ رجوع للقائمة</a></div>')});
 
 const WA='ARKANADNAN.j';
 const md=$('md'),go=$('bgo'),F={name:'bn',age:'ba',cty:'bc',pkg:'bp'};
